@@ -1,289 +1,175 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Wrist Exam" />
-  <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Wrist Exam Palpation App</title>
-  <style>
-    :root { --bg:#0f172a; --card:#111827; --soft:#1f2937; --text:#f8fafc; --muted:#cbd5e1; --accent:#38bdf8; --warn:#fb923c; --good:#22c55e; --line:#334155; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:linear-gradient(180deg,#0f172a,#020617); color:var(--text); padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom); }
-    header { position:sticky; top:0; z-index:5; background:rgba(15,23,42,.95); backdrop-filter: blur(12px); padding:14px 0 10px; border-bottom:1px solid rgba(51,65,85,.65); }
-    h1 { font-size:25px; margin:0 0 4px; letter-spacing:.2px; }
-    .sub { color:var(--muted); font-size:13px; margin-bottom:10px; }
-    input { width:100%; border:1px solid var(--line); background:#020617; color:var(--text); border-radius:14px; padding:13px 14px; font-size:16px; outline:none; }
-    .tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0 0; }
-    button { border:0; border-radius:16px; padding:13px 10px; background:var(--soft); color:var(--text); font-weight:800; font-size:15px; box-shadow:0 6px 18px rgba(0,0,0,.2); }
-    button.active { background:var(--accent); color:#00111c; }
-    .section { display:none; }
-    .section.active { display:block; }
-    .region-title { margin:16px 0 8px; font-size:22px; }
-    .card { background:rgba(17,24,39,.96); border:1px solid var(--line); border-radius:24px; padding:16px; margin:12px 0; box-shadow:0 8px 30px rgba(0,0,0,.25); }
-    .card h2 { font-size:21px; margin:0 0 8px; }
-    .card h3 { color:var(--accent); font-size:16px; margin:14px 0 6px; }
-    ul { margin:6px 0 0 18px; padding:0; }
-    li { margin:8px 0; line-height:1.35; }
-    .pill { display:inline-block; font-size:12px; font-weight:900; padding:4px 8px; border-radius:999px; background:#172554; color:#bfdbfe; margin-bottom:8px; letter-spacing:.3px; }
-    .red { background:#431407; color:#fed7aa; }
-    .green { background:#052e16; color:#bbf7d0; }
-    details { margin-top:12px; background:#020617; border:1px solid var(--line); border-radius:16px; padding:12px 13px; }
-    summary { cursor:pointer; font-weight:900; color:#e0f2fe; font-size:16px; }
-    .palp { margin-top:8px; color:#e5e7eb; }
-    .tiny { color:var(--muted); font-size:13px; }
-    .quick { display:grid; grid-template-columns:1fr; gap:8px; }
-    .mini { padding:11px 12px; background:#020617; border:1px solid var(--line); border-radius:14px; line-height:1.35; }
-    .mini b { color:#e0f2fe; }
-    footer { color:#94a3b8; font-size:11px; text-align:center; padding:18px 0; }
-    .hidden { display:none !important; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Wrist Exam Pro</title>
+<style>
+:root{
+  --bg:#f7f7f8; --card:#ffffff; --text:#111827; --muted:#6b7280; --line:#e5e7eb;
+  --accent:#0f766e; --accent2:#115e59; --danger:#b91c1c; --warn:#92400e;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg); color:var(--text); padding-bottom:80px;
+}
+header{
+  position:sticky;top:0;z-index:5;background:rgba(247,247,248,.96);backdrop-filter:blur(10px);
+  padding:14px 14px 10px;border-bottom:1px solid var(--line);
+}
+h1{font-size:24px;margin:0 0 4px;font-weight:800}
+.version{font-size:12px;color:var(--muted);font-weight:600}
+.search{width:100%;font-size:17px;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:12px;background:white}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px 14px 4px}
+.tab{border:0;border-radius:16px;padding:15px 10px;font-size:17px;font-weight:800;background:#e6fffb;color:#134e4a}
+.tab.active{background:var(--accent);color:white}
+.wrap{padding:8px 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:15px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.card h2{font-size:21px;margin:0 0 8px}
+.card h3{font-size:16px;margin:14px 0 6px;color:var(--accent2)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pill{background:#f3f4f6;border-radius:999px;padding:7px 10px;font-size:14px;font-weight:700}
+.danger{background:#fee2e2;color:#991b1b}.warn{background:#fef3c7;color:#92400e}.ok{background:#dcfce7;color:#166534}
+details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+summary{font-size:16px;font-weight:800;color:var(--accent);cursor:pointer}
+ul{padding-left:20px;margin:8px 0 0}
+li{margin:7px 0;line-height:1.35}
+.sectionTitle{font-size:18px;font-weight:900;margin:18px 0 6px;color:#374151}
+.pathBtn{width:100%;border:1px solid var(--line);background:white;border-radius:18px;padding:14px;text-align:left;font-size:16px;font-weight:750;margin:8px 0}
+.small{font-size:13px;color:var(--muted);line-height:1.35}
+.footerNav{
+  position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);padding:7px 6px calc(7px + env(safe-area-inset-bottom));z-index:10
+}
+.footerNav button{border:0;background:white;font-size:12px;font-weight:800;color:#374151;padding:7px;border-radius:14px}
+.footerNav button.active{background:#ccfbf1;color:#134e4a}
+.hidden{display:none!important}
+.note{background:#f9fafb;border-left:5px solid var(--accent);padding:10px;border-radius:12px;margin:10px 0}
+</style>
 </head>
 <body>
 <header>
-  <h1>Wrist Exam</h1>
-  <div class="sub">Pain location → palpation → tests → CHT action</div>
-  <input id="search" placeholder="Search: TFCC, ECU, scaphoid, Lister, CTS…" />
-  <div class="tabs">
-    <button class="active" data-target="radial">Radial</button>
-    <button data-target="central">Central</button>
-    <button data-target="ulnar">Ulnar</button>
-    <button data-target="volar">Volar</button>
-  </div>
+  <h1>Wrist Exam Pro</h1>
+  <div class="version">v2.0 cache-safe • decision + palpation + splint tool</div>
+  <input class="search" id="search" placeholder="Search: TFCC, scaphoid, ECU, CTS, Lister..." oninput="render()" />
 </header>
 
-<main id="content">
-<section id="radial" class="section active">
-  <h2 class="region-title">Radial Dorsal + Radial Volar</h2>
+<div class="tabs" id="regionTabs"></div>
+<div class="wrap" id="app"></div>
 
-  <div class="card"><span class="pill">RADIAL</span><h2>Radial Styloid</h2>
-    <h3>Pattern</h3><ul><li>Tenderness = contusion, fracture, radioscaphoid arthritis, or extrinsic ligament irritation.</li><li>Radioscaphoid arthritis can follow chronic SL dissociation/scaphoid instability.</li></ul>
-    <h3>CHT Action</h3><ul><li>Protect painful extension/radial deviation. Screen for trauma and instability.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Dorsal: radial aspect of wrist, proximal to snuffbox.</li><li>Place wrist in ulnar deviation to expose landmark.</li><li>Volar: palpate from snuffbox base in a palmar direction.</li><li>Extension + radial deviation can accentuate ligament-related pain.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">RADIAL</span><h2>Scaphoid / Snuffbox</h2>
-    <h3>Tests</h3><ul><li>Snuffbox tenderness after FOOSH/trauma = treat as fracture until cleared.</li><li>Compression or axial loading may reproduce deep scaphoid pain.</li></ul>
-    <h3>CHT Action</h3><ul><li>Immobilize and refer when suspicious.</li><li>Avoid load, gripping, and weight-bearing until cleared.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Find snuffbox: EPL ulnar border; EPB/APL radial border.</li><li>Palpate just distal to radial styloid.</li><li>Put wrist in ulnar deviation; scaphoid becomes easier to feel.</li><li>Volar tuberosity: distal to volar distal radius at base of thenar crease; becomes prominent in radial deviation.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">RADIAL</span><h2>STT / Trapezium / Volar Ganglion</h2>
-    <h3>Pattern</h3><ul><li>Radial-volar wrist pain near scaphoid tuberosity can be STT arthritis or volar ganglion.</li><li>Radial deviation may be painful/restricted with STT arthritis.</li></ul>
-    <h3>CHT Action</h3><ul><li>Support thumb/wrist, joint protection, reduce pinch/grip load.</li><li>Refer if painful mass, trauma, or suspected fracture.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>STT: just distal to scaphoid tuberosity.</li><li>Trapezium: just distal to distal pole of scaphoid.</li><li>Volar ganglion: base of thumb to distal third volar forearm; soft swelling/mass.</li><li>Trapezium fracture suspicion: focal bony tenderness over trapezium.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">RADIAL</span><h2>1st CMC Joint</h2>
-    <h3>Tests</h3><ul><li>CMC grind: axial compression + rotation → pain/crepitus.</li><li>Instability: distract metacarpal and move side-to-side while stabilizing trapezium.</li></ul>
-    <h3>CHT Action</h3><ul><li>CMC orthosis, joint protection, adaptive pinch strategies.</li><li>Monitor shoulder sign/radial subluxation.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Flex first metacarpal.</li><li>Palpate proximally along dorsal first metacarpal until small depression is felt.</li><li>Differentiate metacarpal base from trapezium by circumducting thumb while palpating.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">RADIAL</span><h2>De Quervain’s / 1st Dorsal Compartment</h2>
-    <h3>Tests</h3><ul><li>Finkelstein: thumb flexion + wrist ulnar deviation → radial wrist pain.</li><li>Pain/swelling over APL/EPB.</li></ul>
-    <h3>Splint / CHT Action</h3><ul><li>Thumb spica: wrist neutral, thumb supported.</li><li>Modify lifting, repetitive thumb abduction/extension, and ulnar deviation loads.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>APL/EPB form radial border of snuffbox.</li><li>Ask patient to extend and radially abduct thumb.</li><li>Palpate tendons at radial styloid/first dorsal compartment.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">RADIAL</span><h2>Intersection Syndrome</h2>
-    <h3>Pattern</h3><ul><li>Pain/crepitus proximal to wrist where 1st compartment crosses 2nd compartment.</li><li>Often with repetitive forceful wrist flexion/extension.</li></ul>
-    <h3>CHT Action</h3><ul><li>Reduce repetitive wrist motion/load. Consider wrist/thumb support depending irritability.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Palpate dorsal-radial distal forearm proximal to wrist.</li><li>Find crossing area of APL/EPB over ECRL/ECRB.</li><li>Resisted/repetitive wrist extension may reproduce symptoms.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">RADIAL</span><h2>EPL / 3rd Dorsal Compartment</h2>
-    <h3>Pattern</h3><ul><li>Tenderness just ulnar to Lister’s tubercle = EPL tendinitis.</li><li>Loss/incomplete thumb extension after distal radius fracture = concern for rupture/adherence.</li></ul>
-    <h3>CHT Action</h3><ul><li>Red flag: sudden thumb extension loss → refer.</li><li>Protect from provocative thumb extension load.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Palm down; ask patient to lift/extend thumb upward.</li><li>EPL forms ulnar border of snuffbox.</li><li>Palpate around Lister’s tubercle and just ulnar to it.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">RADIAL</span><h2>Dorsal Radial Sensory Nerve</h2>
-    <h3>Pattern</h3><ul><li>Dorsal radial hand numbness, tingling, burning, pain.</li><li>Can be irritated by tight straps/braces; Wartenberg’s pattern.</li></ul>
-    <h3>CHT Action</h3><ul><li>Remove compression, pad/modify orthosis straps, desensitization as appropriate.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Track dorsal radial wrist/hand sensory distribution.</li><li>In supination, nerve lies between brachioradialis and ECRL tendons.</li><li>Check symptoms with external compression from straps/tape.</li></ul></div></details>
-  </div>
-</section>
-
-<section id="central" class="section">
-  <h2 class="region-title">Central Dorsal</h2>
-
-  <div class="card"><span class="pill">CENTRAL</span><h2>Lister’s Tubercle</h2>
-    <h3>Use</h3><ul><li>Main landmark for SL interval, lunate, EPL, and dorsal radius structures.</li></ul>
-    <h3>CHT Action</h3><ul><li>Find this first when orienting dorsal wrist palpation.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Bony prominence over dorsal distal radius.</li><li>Once found, move distal/ulnar for lunate and distal for SL interval.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">CENTRAL</span><h2>Lunate</h2>
-    <h3>Pattern</h3><ul><li>Deep focal tenderness can suggest Kienböck’s concern.</li></ul>
-    <h3>CHT Action</h3><ul><li>Refer if persistent deep central pain, grip loss, or suspicious imaging history.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Find just distal and ulnar to Lister’s tubercle.</li><li>Flex wrist; lunate forms rounded prominence.</li><li>Palpate for focal deep tenderness.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">CENTRAL</span><h2>Scapholunate Interval / Dorsal Ganglion</h2>
-    <h3>Tests</h3><ul><li>Watson/scaphoid shift: painful clunk = SL instability concern.</li><li>Finger extension test: resisted long finger extension with wrist flexed → SL region pain.</li><li>Fullness/mass may be dorsal ganglion arising from SL interval.</li></ul>
-    <h3>Splint / CHT Action</h3><ul><li>Wrist stabilization, avoid axial load/end-range extension.</li><li>Use dart-thrower plane and proprioceptive stabilization when appropriate.</li><li>Painful clunk/instability → refer.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Just distal to Lister’s tubercle.</li><li>Between 3rd and 4th dorsal compartments.</li><li>Most easily palpated with wrist flexed.</li><li>Positive: tenderness, fullness, pain with flexed/extended wrist compression.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">CENTRAL</span><h2>Capitate / SLAC Pattern</h2>
-    <h3>Pattern</h3><ul><li>Tenderness may indicate SL or LT instability or capitate degenerative disease.</li><li>Can be associated with SLAC wrist.</li></ul>
-    <h3>CHT Action</h3><ul><li>Unload, brace based on irritability, avoid forceful WB/grip.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Palpate proximally over dorsal 3rd metacarpal.</li><li>Stop when small depression is felt: capitate region.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">CENTRAL</span><h2>2nd/3rd CMC + Carpal Boss</h2>
-    <h3>Tests</h3><ul><li>Linscheid test: support metacarpal shafts; press metacarpal heads volar/dorsal.</li><li>Positive = pain localized to CMC joints.</li></ul>
-    <h3>CHT Action</h3><ul><li>Protect from forced palmar flexion and impact loading. Pad/brace painful boss if irritated.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Palpate proximally along dorsal index/long metacarpals to their bases.</li><li>Bony prominence may be carpal boss.</li><li>Local pain over bases suggests CMC ligament injury or irritation.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">CENTRAL</span><h2>2nd/4th Dorsal Compartment Tendons</h2>
-    <h3>Pattern</h3><ul><li>Tenderness, nodularity, fullness, or pain with resisted motion = tendinitis.</li><li>Incomplete digital extensor excursion can suggest adherence or incipient rupture.</li></ul>
-    <h3>CHT Action</h3><ul><li>Modify resisted extension/repetition, tendon gliding if appropriate, refer if rupture concern.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>ECRL/ECRB: radial to Lister’s, toward bases of 2nd/3rd metacarpals.</li><li>EDC/EIP: ulnar to Lister’s.</li><li>Ask MCP extension, then full digit extension; compare tendon excursion.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">CENTRAL</span><h2>Posterior Interosseous Nerve</h2>
-    <h3>Pattern</h3><ul><li>Dorsal wrist pain with palpation proximal to Lister’s.</li><li>Can be irritated by ganglion/capsular distension or post-op neuroma.</li></ul>
-    <h3>CHT Action</h3><ul><li>Consider neural pain source when local tissue tests do not match symptoms.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Palpate dorsal wrist proximal to Lister’s tubercle.</li><li>Look for pain disproportionate to local tendon/ligament loading.</li></ul></div></details>
-  </div>
-</section>
-
-<section id="ulnar" class="section">
-  <h2 class="region-title">Ulnar Dorsal + Ulnar Volar</h2>
-
-  <div class="card"><span class="pill">ULNAR</span><h2>Ulnar Styloid / Ulnar Head</h2>
-    <h3>Pattern</h3><ul><li>Styloid tenderness = fracture/nonunion concern.</li><li>Prominent ulnar head may suggest DRUJ disruption.</li></ul>
-    <h3>CHT Action</h3><ul><li>Screen trauma, compare sides, protect rotation/load.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Ulnar head is most prominent with forearm pronated.</li><li>Ulnar styloid is ulnar and slightly distal to ulnar head.</li><li>Compare to uninvolved side.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">ULNAR</span><h2>DRUJ</h2>
-    <h3>Tests</h3><ul><li>Piano key: distal ulna springs back after volar pressure = instability sign.</li><li>Ulnar compression: pressure of ulnar head into sigmoid notch + rotation → painful with arthritis.</li></ul>
-    <h3>Splint / CHT Action</h3><ul><li>Neutral forearm control, limit painful pronation/supination.</li><li>Refer if gross instability, trauma, or persistent mechanical symptoms.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Palpate just radial to ulnar head.</li><li>Assess tenderness with forearm in pronation/supination.</li><li>Compare dorsal/volar translation to opposite side.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">ULNAR</span><h2>TFCC / Ulnar Fovea</h2>
-    <h3>Tests</h3><ul><li>Press test: push up from chair → ulnar wrist pain.</li><li>Ulnar impaction test: extension + ulnar deviation + axial compression → pain/click/crepitus.</li><li>Passive carpus against ulnar head in ulnar deviation reproduces pain.</li><li>Resisted radial deviation may provoke tenderness.</li></ul>
-    <h3>Splint / CHT Action</h3><ul><li>Wrist Widget/ulnar support; avoid axial load and painful rotation.</li><li>Modify weight-bearing, hammering, push-up, and heavy gripping.</li><li>Refer for persistent click/instability/mechanical symptoms.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Palpate between ECU and FCU.</li><li>Location: distal to ulnar styloid and proximal to pisiform.</li><li>Tenderness usually in dorsal depression distal to ulnar head or around styloid.</li><li>Positive: deep ulnar pain, painful click, load sensitivity.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">ULNAR</span><h2>Hamate / Hook of Hamate</h2>
-    <h3>Pattern</h3><ul><li>Dorsal hamate tenderness = fracture concern.</li><li>Hook pain increases with resisted ring/small finger flexion and wrist ulnar deviation.</li></ul>
-    <h3>CHT Action</h3><ul><li>Refer if focal bony tenderness after trauma or sport/tool impact.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Dorsal hamate: proximal to bases of 4th/5th metacarpals.</li><li>Hook: hypothenar eminence, radial and distal to pisiform.</li><li>Stress with resisted RF/SF flexion if appropriate.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">ULNAR</span><h2>Triquetrum / Midcarpal Instability</h2>
-    <h3>Pattern</h3><ul><li>Dorsal triquetral-hamate pain/swelling/tenderness = midcarpal instability suspicion.</li><li>Volar sag on ulnar wrist + clunk from radial to ulnar deviation.</li></ul>
-    <h3>CHT Action</h3><ul><li>Stabilization, avoid provocative clunk/load, refer if mechanical instability.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Palpate just distal to ulnar styloid.</li><li>Interval between ECU and FCU = “ulnar snuffbox.”</li><li>Radially deviate wrist; proximal row slides ulnarly, making triquetrum easier to feel.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">ULNAR</span><h2>Lunotriquetral Interval</h2>
-    <h3>Tests</h3><ul><li>LT ballottement: stabilize lunate; move triquetrum volar/dorsal → pain/click/laxity.</li><li>Ulnar snuffbox test: lateral pressure on triquetrum reproduces pain.</li></ul>
-    <h3>CHT Action</h3><ul><li>Protect from rotational/ulnar loading; stabilization; refer if laxity or painful clicking.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Just ulnar to lunate.</li><li>In line with 4th ray.</li><li>Between EDC and EDQ tendons.</li><li>Positive: swelling/tenderness in this region.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">ULNAR</span><h2>4th/5th CMC Joints</h2>
-    <h3>Pattern</h3><ul><li>Tenderness = ligament injury or fracture concern.</li></ul>
-    <h3>CHT Action</h3><ul><li>Protect from gripping/impact; refer when trauma or instability suspected.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Palpate proximally along dorsal 4th and 5th metacarpals to their bases.</li><li>Localize pain directly over CMC joints.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">ULNAR</span><h2>ECU Tendon</h2>
-    <h3>Tests</h3><ul><li>ECU synergy: forearm supinated, wrist neutral; resist thumb radial abduction → ulnar pain.</li><li>Subluxation test: forearm supinated + wrist ulnarly deviated; observe/palpate snapping.</li></ul>
-    <h3>Splint / CHT Action</h3><ul><li>ECU tendinitis: reduce resisted ulnar deviation/extension load.</li><li>ECU subluxation: consider supination-based protection; avoid pronation + ulnar load.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Gap between ulnar styloid and base of 5th metacarpal.</li><li>Forearm pronated; ask active ulnar deviation to define tendon.</li><li>For subluxation: palpate tendon while rotating forearm; look for snapping/bowstringing over ulnar styloid.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">ULNAR VOLAR</span><h2>Pisiform / Pisotriquetral Joint</h2>
-    <h3>Tests</h3><ul><li>Pisotriquetral shear: push pisiform across triquetrum → pain/crepitus.</li></ul>
-    <h3>CHT Action</h3><ul><li>Pad/avoid heel-of-hand load; modify weight-bearing and tool pressure.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Base of hypothenar eminence at wrist flexion crease.</li><li>Sits within FCU over triquetrum.</li><li>Positive: focal pisiform pain or crepitus with shear.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">ULNAR VOLAR</span><h2>FCU / Ulnar Nerve-Artery</h2>
-    <h3>Pattern</h3><ul><li>FCU pain with resisted wrist flexion/ulnar deviation = tendinitis.</li><li>Ulnar-side pain + coldness/color change can suggest vascular issue/hypothenar hammer pattern.</li></ul>
-    <h3>CHT Action</h3><ul><li>Modify resisted flexion/ulnar deviation and impact loading.</li><li>Coldness/color changes → vascular referral/screening.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>FCU: ulnar-volar wrist; define with wrist flexion, ulnar deviation, and small finger abduction.</li><li>Ulnar artery/nerve region: volar ulnar wrist/Guyon area; screen symptoms and Allen’s if appropriate.</li></ul></div></details>
-  </div>
-</section>
-
-<section id="volar" class="section">
-  <h2 class="region-title">Volar Wrist</h2>
-
-  <div class="card"><span class="pill">VOLAR</span><h2>FCR Tendon</h2>
-    <h3>Pattern</h3><ul><li>Localized swelling/tenderness and pain with resisted wrist flexion/radial deviation = FCR tendinitis.</li></ul>
-    <h3>Splint / CHT Action</h3><ul><li>Wrist support as needed; reduce repetitive gripping, wrist flexion, and radial deviation load.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>FCR is ulnar to scaphoid tuberosity.</li><li>Ask wrist flexion + radial deviation to define tendon.</li><li>Palpate along radial-volar wrist.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">VOLAR</span><h2>Digital Flexors / Palmaris Longus</h2>
-    <h3>Pattern</h3><ul><li>Swelling over flexor tendons + discomfort with active finger flexion = flexor tenosynovitis pattern.</li></ul>
-    <h3>CHT Action</h3><ul><li>Edema control, tendon glides when appropriate, reduce repetitive gripping.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Digital flexors and palmaris longus sit ulnar to FCR.</li><li>Define palmaris: oppose thumb and small finger, flex wrist.</li><li>Palpate central volar wrist while patient actively flexes digits.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">VOLAR</span><h2>Median Nerve / Carpal Tunnel</h2>
-    <h3>Tests</h3><ul><li>Durkan: direct pressure over carpal tunnel → median symptoms.</li><li>Phalen: wrist flexion 15–60 sec → numbness/tingling median distribution.</li><li>Tinel: percussion at wrist → tingling/pain into median digits.</li></ul>
-    <h3>Splint / CHT Action</h3><ul><li>Night neutral wrist orthosis.</li><li>Tendon/median nerve glides; reduce sustained flexion/compression.</li><li>Thenar atrophy or two-point discrimination changes = more advanced concern.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Median nerve lies deep and ulnar to palmaris longus.</li><li>Palpate/compress over carpal tunnel at volar wrist.</li><li>Map symptoms to thumb/index/long/radial ring distribution.</li></ul></div></details>
-  </div>
-
-  <div class="card"><span class="pill">VOLAR</span><h2>Radial Artery / Allen’s Test</h2>
-    <h3>Test</h3><ul><li>Allen’s: occlude both arteries, blanch hand, release one artery and observe refill; repeat for other side.</li></ul>
-    <h3>CHT Action</h3><ul><li>Use when vascular symptoms, coldness, color change, trauma, or surgery planning concern.</li><li>Refer for delayed/no flush or concerning vascular symptoms.</li></ul>
-    <details><summary>Palpation ↓</summary><div class="palp"><ul><li>Radial artery lies radial to FCR.</li><li>Palpate radial-volar wrist pulse.</li><li>Compare refill and symptoms to opposite side.</li></ul></div></details>
-  </div>
-</section>
-
-<div class="card"><span class="pill red">RED FLAGS</span><h2>Do Not Miss</h2><div class="quick"><div class="mini"><b>Snuffbox + trauma:</b> treat as scaphoid fracture until cleared.</div><div class="mini"><b>Painful clunk:</b> possible SL, DRUJ, LT, or midcarpal instability.</div><div class="mini"><b>Loss of thumb extension:</b> consider EPL rupture/adherence.</div><div class="mini"><b>Coldness/color change:</b> vascular screen/referral.</div><div class="mini"><b>Weight-bearing pain:</b> think TFCC or instability.</div></div></div>
-
-<div class="card"><span class="pill green">30-SECOND FLOW</span><h2>Clinic Sequence</h2><ul><li>Classify pain: radial, central, ulnar, or volar.</li><li>Palpate one likely landmark first.</li><li>Run 2–3 targeted tests only.</li><li>Match pattern → splint/protect/load-modify/refer.</li></ul></div>
-</main>
-<footer>For clinical reference and education. Use professional judgment and referral pathways.</footer>
+<div class="footerNav">
+  <button id="navRegions" onclick="mode='regions';render()">Regions</button>
+  <button id="navPathways" onclick="mode='pathways';render()">Pain → Dx</button>
+  <button id="navSplints" onclick="mode='splints';render()">Splints</button>
+  <button id="navRed" onclick="mode='red';render()">Red Flags</button>
+</div>
 
 <script>
-const buttons = document.querySelectorAll('button[data-target]');
-const sections = document.querySelectorAll('.section');
-buttons.forEach(btn=>btn.addEventListener('click',()=>{
-  buttons.forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  sections.forEach(s=>s.classList.remove('active'));
-  document.getElementById(btn.dataset.target).classList.add('active');
-  document.getElementById('search').value='';
-  document.querySelectorAll('.card').forEach(c=>c.classList.remove('hidden'));
-}));
+let mode='regions';
+let activeRegion='ulnar';
 
-document.getElementById('search').addEventListener('input', e=>{
-  const q = e.target.value.toLowerCase().trim();
-  if(q){
-    document.querySelectorAll('.section').forEach(s=>s.classList.add('active'));
-    document.querySelectorAll('button[data-target]').forEach(b=>b.classList.remove('active'));
-    document.querySelectorAll('.card').forEach(card=>{
-      card.classList.toggle('hidden', !card.innerText.toLowerCase().includes(q));
-    });
-  } else {
-    sections.forEach(s=>s.classList.remove('active'));
-    document.getElementById('radial').classList.add('active');
-    document.querySelector('button[data-target="radial"]').classList.add('active');
-    document.querySelectorAll('.card').forEach(c=>c.classList.remove('hidden'));
-  }
-});
+const data = {
+radial:[
+{name:"Scaphoid / snuffbox", tests:["Snuffbox palpation","Scaphoid compression","Pain after FOOSH"], dx:"Scaphoid fracture, nonunion, AVN, or instability", action:"Thumb spica / immobilize and refer if traumatic or high suspicion", splint:"Thumb spica; include wrist, thumb CMC/MCP as needed", palp:["Snuffbox = just distal to radial styloid","Borders: EPL ulnar, EPB/APL radial","Put wrist in ulnar deviation to make scaphoid more prominent","Deep focal tenderness = red flag, especially trauma"]},
+{name:"De Quervain’s / 1st dorsal compartment", tests:["Finkelstein / Eichhoff","Resisted thumb abd/ext","Localized swelling"], dx:"APL/EPB tenosynovitis", action:"Thumb spica, activity mod, avoid repetitive thumb pinch/ulnar deviation", splint:"Forearm-based thumb spica, wrist neutral, thumb abducted", palp:["Find APL/EPB at radial styloid","Ask patient to extend/radially abduct thumb","Tenderness/swelling over 1st compartment","Pain with thumb flexion + ulnar deviation"]},
+{name:"1st CMC / base of thumb", tests:["CMC grind","Shoulder sign","Instability stress"], dx:"CMC OA or instability", action:"CMC orthosis, joint protection, pinch modification", splint:"Short opponens / CMC support; consider long opponens for flare", palp:["Follow dorsal 1st metacarpal proximally","Find small depression at CMC joint","Circumduct thumb while palpating","Pain/crepitus with axial compression + rotation"]},
+{name:"STT / trapezium", tests:["Radial deviation pain","Thumb opposition position","Localized volar/radial tenderness"], dx:"STT arthritis or trapezial injury", action:"Support thumb/wrist; reduce radial deviation loading", splint:"CMC/wrist support depending irritability", palp:["Just distal to scaphoid tuberosity/pole","Thumb opposition to small finger can help expose trapezium","Radial deviation often painful with STT arthritis","Differentiate from CMC by moving thumb metacarpal"]},
+{name:"DRSN / Wartenberg’s", tests:["Tinel over DRSN","Symptom reproduction with straps/compression","Sensory screen"], dx:"Dorsal radial sensory nerve irritation", action:"Remove compression, desensitization, nerve protection", splint:"Avoid tight straps; soft support only if needed", palp:["Dorsal radial wrist/hand sensory territory","Between brachioradialis and ECRL area","Symptoms = burning, tingling, dorsal radial hand pain","Check brace/watch/strap compression"]}
+],
+central:[
+{name:"Scapholunate interval", tests:["Watson/scaphoid shift","Finger extension test","Ganglion check"], dx:"SL injury, dorsal wrist syndrome, dorsal ganglion", action:"Unload, stabilize, dart-thrower control; refer if painful clunk/instability", splint:"Wrist cock-up or stabilization orthosis; avoid loaded extension", palp:["Just distal to Lister’s tubercle","Between 3rd and 4th dorsal compartments","Flex wrist to make SL interval/ganglion easier","Tenderness/fullness = SL/ganglion/dorsal wrist"]},
+{name:"Lister’s tubercle / EPL", tests:["Thumb IP extension","EPL palpation","Pain ulnar to Lister"], dx:"EPL tendinitis, adhesion, rupture risk after distal radius fracture", action:"Protect EPL; refer urgently if loss of extension", splint:"Thumb extension support if irritated; refer if rupture signs", palp:["Lister’s = bony bump dorsal distal radius","EPL runs around Lister’s, then to thumb","Ask palm down, lift thumb up","Pain just ulnar to Lister = 3rd compartment"]},
+{name:"Lunate", tests:["Dorsal central palpation","ROM/load symptoms","History of deep aching"], dx:"Consider Kienböck’s if focal lunate tenderness", action:"Unload and refer for imaging if persistent/deep", splint:"Wrist immobilization/support", palp:["Just distal and ulnar to Lister’s","Flex wrist: lunate becomes rounded prominence","Focal deep tenderness = concern for lunate pathology"]},
+{name:"Capitate / carpal boss / CMC 2-3", tests:["Linscheid test","Palpate bony boss","Resisted wrist extension"], dx:"CMC ligament injury, carpal boss, SLAC-related pain", action:"Pad/unload, control extension load", splint:"Wrist support, activity-specific padding", palp:["Follow 2nd/3rd metacarpals proximally","Capitate = depression proximal to 3rd metacarpal","Carpal boss = firm bony prominence at CMC 2-3","Pain with dorsal/volar stress suggests CMC injury"]},
+{name:"PIN dorsal wrist pain", tests:["Dorsal capsule palpation","Post-op dorsal pain screen"], dx:"PIN neuritis/neuroma, ganglion-related capsule pain", action:"Desensitization, unload capsule, refer if persistent", splint:"Comfort wrist support", palp:["Dorsal wrist proximal to Lister’s","Pain can be capsule/PIN mediated","Consider after dorsal wrist surgery or ganglion"]}
+],
+ulnar:[
+{name:"TFCC / ulnar fovea", tests:["Ulnar fovea sign","Press test","Ulnar grind / impaction","Painful click"], dx:"TFCC tear, ulnocarpal abutment, ulnar load pain", action:"Wrist widget/ulnar support, avoid axial load + rotation, refer if unstable", splint:"Wrist widget; Muenster/forearm control if severe rotation pain", palp:["Between ECU + FCU","Distal to ulnar styloid, proximal to pisiform","Find dorsal depression distal to ulnar head","Deep pain/click with ulnar deviation/load"]},
+{name:"DRUJ", tests:["Piano key","DRUJ compression","Pronation/supination pain"], dx:"DRUJ instability or arthritis", action:"Control forearm rotation; avoid torque/loading", splint:"Muenster or forearm-based rotation control if unstable", palp:["Just radial to ulnar head","Ulnar head most prominent in pronation","Compress ulna into sigmoid notch with rotation","Pain = arthritis/irritation; springy piano key = instability"]},
+{name:"ECU tendon / subsheath", tests:["ECU synergy","Resisted ulnar deviation","Subluxation test"], dx:"ECU tendinitis or subluxation", action:"Avoid pronation-load; consider supination-based support", splint:"Supination/ulnar deviation protection for subluxation; wrist support for tendinitis", palp:["Gap between ulnar styloid and base of 5th metacarpal","Forearm pronated + active ulnar deviation to find tendon","Synergy: forearm supinated, wrist neutral, resist thumb radial abduction","Snap with rotation = subluxation"]},
+{name:"LT interval / triquetrum", tests:["LT ballottement","Ulnar snuffbox test","Midcarpal clunk"], dx:"LT instability, triquetral injury, midcarpal instability", action:"Stabilize ulnar carpus; avoid provocative deviation/load", splint:"Wrist stabilization, consider ulnar support", palp:["LT = just ulnar to lunate in line with 4th ray","Between EDC and EDQ tendons","Triquetrum = distal to ulnar styloid in ulnar snuffbox","Radial dev helps palpate triquetrum"]},
+{name:"Hook of hamate / pisiform", tests:["Hook palpation","Resisted RF/SF flexion","Pisotriquetral shear"], dx:"Hook fracture, pisotriquetral arthritis, FCU irritation", action:"Unload ulnar palm; refer if hook fracture suspected", splint:"Ulnar gutter/volar wrist support depending symptoms", palp:["Pisiform = base of hypothenar at wrist crease","Hook = radial/distal to pisiform in hypothenar eminence","Hook pain ↑ with resisted ring/small flexion + ulnar deviation","Pisiform shear across triquetrum: pain/crepitus = PT arthritis"]}
+],
+volar:[
+{name:"Median nerve / CTS", tests:["Durkan","Phalen","Tinel","Sensory/thenar screen"], dx:"Carpal tunnel syndrome", action:"Night neutral wrist splint, nerve/tendon glides, reduce sustained flexion", splint:"Neutral wrist night orthosis", palp:["Median nerve deep/ulnar to palmaris longus","Durkan = direct pressure over carpal tunnel","Phalen = passive wrist flexion 15–60 sec","2PD changes/thenar atrophy = more advanced"]},
+{name:"FCR tendon", tests:["Resisted wrist flexion + radial deviation","Localized swelling"], dx:"FCR tendinitis/tenosynovitis", action:"Reduce resisted flexion/radial deviation load", splint:"Volar wrist support/cock-up neutral", palp:["FCR = ulnar to scaphoid tuberosity","Ask wrist flexion + radial deviation","Tender/swollen tendon + resisted pain = FCR tendinitis"]},
+{name:"Flexor tendons / palmaris", tests:["Active finger flexion pain","Palmar swelling","Triggering/crepitus"], dx:"Flexor tenosynovitis", action:"Reduce repetitive grip; edema control; tendon glides if appropriate", splint:"Resting wrist/hand support during flare", palp:["Flexor tendons and palmaris are ulnar to FCR","Palmaris: oppose thumb/small + flex wrist","Swelling/discomfort with finger flexion = flexor tenosynovitis"]},
+{name:"Radial artery / Allen", tests:["Allen test","Color/temp screen"], dx:"Vascular occlusion consideration", action:"Refer if delayed refill, coldness, color change", splint:"Avoid compression", palp:["Radial artery lies radial to FCR","Occlude radial + ulnar, patient pumps fist until blanched","Release one artery and observe flush","Compare sides"]},
+{name:"Ulnar nerve/artery / hypothenar hammer", tests:["Allen test ulnar artery","Coldness + ulnar pain","Sensory screen"], dx:"Ulnar artery thrombosis / Guyon canal consideration", action:"Refer if vascular signs; protect hypothenar from impact", splint:"Padding/protection; avoid compression", palp:["Ulnar neurovascular structures at volar-ulnar wrist","History: using hand as hammer/repetitive hypothenar impact","Coldness/color changes = vascular red flag"]}
+]
+};
 
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const pathways=[
+["Pain with grip/load","Think TFCC, SL, DRUJ, ulnar impaction","Check press test, fovea, Watson, grip strength ratio"],
+["Pain with rotation","Think DRUJ or TFCC","Check piano key, DRUJ compression, fovea, painful click"],
+["Pain with thumb motion","Think De Quervain’s, CMC, STT","Check Finkelstein, CMC grind, STT/radial deviation"],
+["Snuffbox pain after fall","Treat as scaphoid until proven otherwise","Thumb spica + refer/imaging"],
+["Dorsal central pain with extension","Think SL/dorsal wrist/ganglion","Palpate SL interval, finger extension test, Watson"],
+["Burning/numb dorsal radial hand","Think DRSN/Wartenberg’s","Check straps/brace compression + sensory symptoms"],
+["Night numbness median digits","Think CTS","Durkan/Phalen/Tinel + night neutral splint"],
+["Ulnar snapping with rotation","Think ECU subluxation","Observe/palpate ECU in supination + ulnar deviation"]
+];
+
+function regionTabs(){
+  const names={radial:"Radial",central:"Central",ulnar:"Ulnar",volar:"Volar"};
+  document.getElementById('regionTabs').innerHTML=Object.keys(data).map(k=>`<button class="tab ${activeRegion===k?'active':''}" onclick="activeRegion='${k}';mode='regions';render()">${names[k]}</button>`).join('');
 }
+function itemCard(x){
+return `<div class="card">
+<h2>${x.name}</h2>
+<div class="row">${x.tests.map(t=>`<span class="pill">${t}</span>`).join('')}</div>
+<h3>Dx pattern</h3><div>${x.dx}</div>
+<h3>CHT action</h3><div>${x.action}</div>
+<h3>Splint cue</h3><div>${x.splint}</div>
+<details><summary>Palpation ↓</summary><ul>${x.palp.map(p=>`<li>${p}</li>`).join('')}</ul></details>
+</div>`;
+}
+function renderRegions(){
+  let q=document.getElementById('search').value.toLowerCase().trim();
+  let all = q ? Object.values(data).flat() : data[activeRegion];
+  if(q){ all = all.filter(x => JSON.stringify(x).toLowerCase().includes(q));}
+  document.getElementById('app').innerHTML = all.length ? all.map(itemCard).join('') : `<div class="card">No match. Try TFCC, ECU, scaphoid, Lister, CTS, fovea.</div>`;
+}
+function renderPathways(){
+document.getElementById('app').innerHTML = `<div class="sectionTitle">Pain → pathway</div>` + pathways.map(p=>`
+<div class="card"><h2>${p[0]}</h2><h3>Likely bucket</h3><div>${p[1]}</div><h3>Fast screen</h3><div>${p[2]}</div></div>`).join('');
+}
+function renderSplints(){
+let list=Object.values(data).flat();
+document.getElementById('app').innerHTML = `<div class="sectionTitle">Splint quick selector</div>` + list.map(x=>`
+<div class="card"><h2>${x.name}</h2><h3>Splint</h3><div>${x.splint}</div><h3>Protect from</h3><div>${x.action}</div></div>`).join('');
+}
+function renderRed(){
+document.getElementById('app').innerHTML = `
+<div class="card"><h2>Red flags / refer</h2>
+<ul>
+<li><b>Snuffbox + trauma:</b> immobilize as scaphoid until proven otherwise.</li>
+<li><b>Sudden loss of thumb extension:</b> suspect EPL rupture.</li>
+<li><b>Gross DRUJ instability:</b> protect rotation and refer.</li>
+<li><b>Coldness/color change:</b> consider vascular involvement.</li>
+<li><b>Deep persistent lunate pain:</b> consider Kienböck’s/imaging.</li>
+<li><b>Hook of hamate focal pain:</b> especially with RF/SF flexion pain; refer/imaging.</li>
+</ul></div>
+<div class="card"><h2>30-second eval flow</h2>
+<ol>
+<li>Ask location: radial / central / ulnar / volar.</li>
+<li>Palpate the landmark first.</li>
+<li>Run 2–3 targeted tests.</li>
+<li>Match pattern → protect/splint/load strategy.</li>
+</ol></div>`;
+}
+function render(){
+regionTabs();
+document.querySelectorAll('.footerNav button').forEach(b=>b.classList.remove('active'));
+document.getElementById('nav'+(mode==='regions'?'Regions':mode==='pathways'?'Pathways':mode==='splints'?'Splints':'Red')).classList.add('active');
+document.getElementById('regionTabs').style.display = mode==='regions' ? 'grid':'none';
+if(mode==='regions')renderRegions();
+if(mode==='pathways')renderPathways();
+if(mode==='splints')renderSplints();
+if(mode==='red')renderRed();
+}
+render();
 </script>
 </body>
 </html>
